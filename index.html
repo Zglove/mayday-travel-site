@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五一小长假 · 苏锡3日简易攻略</title>
+<style>
+  :root {
+    --suzhou: #3B7DD8;
+    --suzhou-light: #E8F0FE;
+    --wuxi: #E8573A;
+    --wuxi-light: #FDE8E4;
+    --green: #2EAE6A;
+    --green-light: #E6F7EF;
+    --yellow: #F5A623;
+    --yellow-light: #FFF5E0;
+    --gray: #6B7280;
+    --gray-light: #F3F4F6;
+    --dark: #1F2937;
+    --white: #FFFFFF;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+    color: var(--dark);
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, var(--suzhou), #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .meta {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--gray);
+    margin-top: 12px;
+  }
+  .hero .meta span {
+    background: var(--gray-light);
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  }
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== DAY TABS ===== */
+  .day-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+  .day-tab {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background: var(--gray-light);
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .day-tab:hover { opacity: 0.85; }
+  .day-tab.active-suzhou { border-color: var(--suzhou); background: var(--suzhou-light); color: var(--suzhou); }
+  .day-tab.active-wuxi { border-color: var(--wuxi); background: var(--wuxi-light); color: var(--wuxi); }
+  .day-tab small { display: block; font-weight: 400; font-size: 12px; opacity: 0.7; }
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  /* ===== TIMELINE ===== */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 6px; bottom: 6px;
+    width: 3px;
+    border-radius: 2px;
+  }
+  .timeline.suzhou::before { background: var(--suzhou); }
+  .timeline.wuxi::before { background: var(--wuxi); }
+  .tl-item { position: relative; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 12px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -24px; top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 3px solid;
+    background: var(--white);
+  }
+  .timeline.suzhou .tl-dot { border-color: var(--suzhou); }
+  .timeline.wuxi .tl-dot { border-color: var(--wuxi); }
+  .tl-time { min-width: 50px; font-size: 13px; font-weight: 700; color: var(--gray); padding-top: 1px; }
+  .tl-content { flex: 1; background: var(--gray-light); border-radius: 8px; padding: 10px 14px; }
+  .tl-name { font-weight: 600; font-size: 14px; }
+  .tl-desc { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .tl-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .tl-tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--white); color: var(--gray); }
+  .tl-tag.highlight { background: var(--yellow-light); color: #B8780A; font-weight: 600; }
+  .tl-tag.spot { background: var(--green-light); color: var(--green); font-weight: 600; }
+
+  /* ===== GRID INFO ===== */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+  .info-item { background: var(--gray-light); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+  .info-item .label { color: var(--gray); font-size: 12px; }
+  .info-item .value { font-weight: 700; margin-top: 2px; }
+
+  /* ===== TICKET TABLE ===== */
+  .ticket-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ticket-table th { background: var(--gray-light); padding: 8px 10px; text-align: left; font-weight: 600; }
+  .ticket-table td { padding: 8px 10px; border-bottom: 1px solid var(--gray-light); }
+  .ticket-table tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .badge-red { background: #FEE2E2; color: #DC2626; }
+  .badge-green { background: #D1FAE5; color: #059669; }
+  .badge-blue { background: #DBEAFE; color: #2563EB; }
+  .badge-free { background: #E0E7FF; color: #4F46E5; }
+
+  /* ===== CSS FLOW (replaces Mermaid) ===== */
+  .flow { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 10px 0; }
+  .flow-step {
+    flex-shrink: 0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    min-width: 150px;
+    position: relative;
+  }
+  .flow-step strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .flow-arrow {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    color: var(--gray);
+    padding: 0 4px;
+  }
+  .flow-red { background: #FEE2E2; border: 2px solid #FCA5A5; color: #991B1B; }
+  .flow-yellow { background: #FEF3C7; border: 2px solid #FCD34D; color: #92400E; }
+  .flow-green { background: #D1FAE5; border: 2px solid #6EE7B7; color: #065F46; }
+  .flow-blue { background: #DBEAFE; border: 2px solid #93C5FD; color: #1E40AF; }
+
+  /* ===== VERTICAL FLOW (luggage) ===== */
+  .vflow { display: flex; flex-direction: column; gap: 0; }
+  .vflow-group { margin-bottom: 16px; }
+  .vflow-group:last-child { margin-bottom: 0; }
+  .vflow-label {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .vflow-steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .vflow-step {
+    background: var(--gray-light);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .vflow-step.highlight { background: var(--suzhou-light); color: var(--suzhou); font-weight: 600; }
+  .vflow-step.highlight-wx { background: var(--wuxi-light); color: var(--wuxi); font-weight: 600; }
+  .vflow-step.done { background: var(--green-light); color: var(--green); font-weight: 600; }
+  .vflow-arr { color: var(--gray); font-size: 14px; }
+
+  /* ===== DONUT CHART (pure CSS+SVG) ===== */
+  .budget-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .budget-chart { flex: 0 0 auto; }
+  .budget-stats { flex: 1; min-width: 200px; }
+  .budget-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: 14px;
+  }
+  .budget-stat:last-child { border-bottom: none; }
+  .budget-stat .amount { font-weight: 700; }
+  .budget-total {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--suzhou-light), var(--wuxi-light));
+  }
+  .donut-legend { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .donut-legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .donut-legend-color { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+  /* ===== CHECKLIST ===== */
+  .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--gray-light);
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s;
+    user-select: none;
+  }
+  .check-item:hover { background: #E5E7EB; }
+  .check-item.checked { background: var(--green-light); text-decoration: line-through; color: var(--gray); }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid #D1D5DB;
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all .2s;
+  }
+  .check-item.checked .check-box { background: var(--green); border-color: var(--green); color: var(--white); }
+
+  /* ===== PLAN B ===== */
+  .planb-section { margin-bottom: 18px; }
+  .planb-section:last-child { margin-bottom: 10px; }
+  .planb-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+  .planb-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .planb-card {
+    border: 2px solid var(--gray-light);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    transition: all .2s;
+  }
+  .planb-card:hover { border-color: var(--yellow); background: var(--yellow-light); }
+  .planb-card .name { font-weight: 700; font-size: 15px; }
+  .planb-card .price { font-size: 13px; color: var(--gray); margin: 4px 0; }
+  .planb-card .tag { font-size: 11px; color: var(--yellow); font-weight: 600; }
+
+  /* ===== FOOTER ===== */
+  .footer { text-align: center; color: rgba(255,255,255,0.7); font-size: 12px; padding: 16px 0; }
+
+  /* ===== SHOW TABLE ===== */
+  .show-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .show-table th { background: var(--gray-light); padding: 8px 10px; text-align: left; font-weight: 600; font-size: 13px; }
+  .show-table td { padding: 8px 10px; border-bottom: 1px solid var(--gray-light); }
+  .show-table tr:last-child td { border-bottom: none; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    .hero { padding: 24px 20px; }
+    .hero h1 { font-size: 22px; }
+    .card { padding: 18px 16px; }
+    .day-tabs { flex-direction: column; }
+    .checklist { grid-template-columns: 1fr; }
+    .planb-cards { grid-template-columns: 1fr; }
+    .budget-row { flex-direction: column; }
+    .flow { flex-direction: column; align-items: stretch; }
+    .flow-arrow { justify-content: center; transform: rotate(90deg); }
+  }
+  @media print {
+    body { background: white; padding: 10px; }
+    .hero, .card { box-shadow: none; border: 1px solid #e5e7eb; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>🌿 五一小长假 · 苏锡3日游</h1>
+    <p style="color:var(--gray);margin-top:4px;">一图看懂攻略 · 不漏任何一个重点</p>
+    <div class="meta">
+      <span>📅 5/2 ~ 5/4（周六至周一）</span>
+      <span>👥 2人出行</span>
+      <span>🚄 上海出发</span>
+      <span>💰 人均 1200~1500元</span>
+    </div>
+  </div>
+
+  <!-- DAY TABS -->
+  <div class="card">
+    <div class="card-title">🗺️ 三天行程时间轴</div>
+    <div class="day-tabs">
+      <div class="day-tab active-suzhou" onclick="switchDay(1)" id="tab1">Day 1 · 苏州 <small>精致园林 🏯</small></div>
+      <div class="day-tab" onclick="switchDay(2)" id="tab2">Day 2 · 无锡 <small>太湖运河 🌊</small></div>
+      <div class="day-tab" onclick="switchDay(3)" id="tab3">Day 3 · 无锡 <small>佛禅之旅 🏔️</small></div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-panel active" id="day1">
+      <div class="timeline suzhou">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">07:00</div><div class="tl-content"><div class="tl-name">🚄 上海虹桥 → 苏州站</div><div class="tl-desc">约25分钟，票价 ~30元</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">08:00</div><div class="tl-content"><div class="tl-name">🧳 酒店寄存行李（观前街/平江路附近）</div><div class="tl-desc">打车到酒店寄存，轻装出发</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">08:30</div><div class="tl-content"><div class="tl-name">🏯 拙政园</div><div class="tl-desc">中国四大名园之首，世界文化遗产 · 2~2.5h</div><div class="tl-tags"><span class="tl-tag highlight">⚠️ 必须提前预约</span><span class="tl-tag">90元</span></div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">11:00</div><div class="tl-content"><div class="tl-name">🏛️ 苏州博物馆（免费）</div><div class="tl-desc">贝聿铭封山之作 · 步行5分钟 · 1~1.5h</div><div class="tl-tags"><span class="tl-tag highlight">⚠️ 必须提前预约</span><span class="tl-tag">免费</span></div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">12:30</div><div class="tl-content"><div class="tl-name">🍜 午饭</div><div class="tl-desc">平江路附近 · 推荐：朱鸿兴苏式汤面 / 协和菜馆苏帮菜</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">14:00</div><div class="tl-content"><div class="tl-name">🛶 平江路</div><div class="tl-desc">水巷古街，碧螺春+慢生活 · 1.5h</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">16:00</div><div class="tl-content"><div class="tl-name">🪨 狮子林（假山迷宫）</div><div class="tl-desc">乾隆六次打卡 · 步行10分钟 · 1h</div><div class="tl-tags"><span class="tl-tag">30元</span></div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">18:30</div><div class="tl-content"><div class="tl-name">🏮 山塘街夜游</div><div class="tl-desc">河面灯影，边走边吃：糖粥·桂花糕·梅花糕 · 1.5h</div></div></div>
+      </div>
+      <div class="info-grid" style="margin-top:18px;">
+        <div class="info-item"><div class="label">🏨 住宿区域</div><div class="value">观前街 / 平江路附近</div></div>
+        <div class="info-item"><div class="label">🍜 必吃美食</div><div class="value">苏式汤面·生煎·糖粥·苏帮菜</div></div>
+        <div class="info-item"><div class="label">🚕 当日打车</div><div class="value">约 3 短程 ≈ 40元</div></div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-panel" id="day2">
+      <div class="timeline wuxi">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">07:00</div><div class="tl-content"><div class="tl-name">🚄 苏州站 → 无锡站</div><div class="tl-desc">约15分钟，票价 ~15元</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">08:00</div><div class="tl-content"><div class="tl-name">🧳 无锡酒店寄存行李</div><div class="tl-desc">推荐三阳广场/南长街附近</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">09:00</div><div class="tl-content"><div class="tl-name">🌊 鼋头渚景区</div><div class="tl-desc">太湖第一名胜 · 灯塔→湖景步道→🚢乘船去太湖仙岛 · 3h</div><div class="tl-tags"><span class="tl-tag spot">📸 乘船去仙岛是核心</span><span class="tl-tag">90元（含船票）</span></div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">12:00</div><div class="tl-content"><div class="tl-name">🐟 午饭 · 太湖三白</div><div class="tl-desc">白鱼·白虾·银鱼炒蛋（景区外湖鲜餐厅）</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">13:30</div><div class="tl-content"><div class="tl-name">🏛️ 蠡园</div><div class="tl-desc">范蠡西施传说 · 假山长廊+湖景 · 人少性价比高 · 1.5h</div><div class="tl-tags"><span class="tl-tag">45元</span></div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">15:00</div><div class="tl-content"><div class="tl-name">🏮 南长街 + 清名桥</div><div class="tl-desc">古运河畔文艺街区 · 17:00看日落🌅 · 2h</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">18:00</div><div class="tl-content"><div class="tl-name">🍽️ 南长街晚餐+夜景</div><div class="tl-desc">无锡排骨·小笼包·熙盛源/王兴记</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">19:30</div><div class="tl-content"><div class="tl-name">🏨 回酒店入住</div></div></div>
+      </div>
+      <div class="info-grid" style="margin-top:18px;">
+        <div class="info-item"><div class="label">🏨 住宿区域</div><div class="value">南长街 / 三阳广场附近</div></div>
+        <div class="info-item"><div class="label">🍜 必吃美食</div><div class="value">太湖三白·无锡排骨·小笼包</div></div>
+        <div class="info-item"><div class="label">🚕 当日打车</div><div class="value">约 4 程 ≈ 110元</div></div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-panel" id="day3">
+      <div class="timeline wuxi">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">08:00</div><div class="tl-content"><div class="tl-name">🧳 酒店退房，寄存行李</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">09:30</div><div class="tl-content"><div class="tl-name">🏔️ 灵山大佛景区</div><div class="tl-desc">五印坛城→九龙灌浴→梵宫→《灵山吉祥颂》→登88米大佛 · 4.5h</div><div class="tl-tags"><span class="tl-tag highlight">⚠️ 进门先看演出时间</span><span class="tl-tag">210元</span><span class="tl-tag spot">⭐ 梵宫是核心</span></div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">12:30</div><div class="tl-content"><div class="tl-name">🥬 景区内素斋午饭</div><div class="tl-desc">梵宫素斋馆</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">14:40</div><div class="tl-content"><div class="tl-name">🌸 拈花湾小镇（免费）</div><div class="tl-desc">唐风禅意 · 香月花街→梵天花海(5月盛开)→半山衔日 · 2h</div><div class="tl-tags"><span class="tl-tag spot">📸 花海盛开</span><span class="tl-tag">免费</span></div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">17:00</div><div class="tl-content"><div class="tl-name">🚕 回酒店拿行李</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">18:00</div><div class="tl-content"><div class="tl-name">🚄 无锡站 → 上海虹桥</div><div class="tl-desc">约1小时，票价 ~50元 · 19:00 抵达上海 🏠</div></div></div>
+      </div>
+      <div class="info-grid" style="margin-top:18px;">
+        <div class="info-item"><div class="label">🍜 必吃美食</div><div class="value">灵山素斋·禅意咖啡·甜品</div></div>
+        <div class="info-item"><div class="label">🚕 当日打车</div><div class="value">约 3 程 ≈ 160元</div></div>
+        <div class="info-item"><div class="label">⚡ 关键提醒</div><div class="value">九龙灌浴+吉祥颂有固定时间</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOW TIME -->
+  <div class="card">
+    <div class="card-title">🎵 灵山大佛演出时间（5/4 周一 · 工作日场次）</div>
+    <table class="show-table">
+      <thead><tr><th>演出</th><th>场次时间</th><th>时长</th><th>地点</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><strong>九龙灌浴</strong></td><td>10:00 / 11:30 / 14:45</td><td>~6分钟</td><td>广场（户外）</td><td>仅 3 场，14:45 最后一场</td></tr>
+        <tr><td><strong>《灵山吉祥颂》</strong></td><td>10:35 / 11:30 / 14:00 / 16:00</td><td>~20分钟</td><td>梵宫圣坛内</td><td>需换票，先到先得</td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:12px;color:var(--gray);margin-top:10px;">
+      💡 建议策略：进门先看当日公告 → 九龙灌浴看 10:00 或 11:30 场 → 吉祥颂约 10:35 场 · 出发前可拨 <b>400-168-0303</b> 确认最新时间
+    </div>
+  </div>
+
+  <!-- TICKET & BOOKING -->
+  <div class="card">
+    <div class="card-title">🎫 门票 & 预约速查</div>
+    <table class="ticket-table">
+      <thead><tr><th>景点</th><th>票价</th><th>预约渠道</th><th>预约规则</th></tr></thead>
+      <tbody>
+        <tr><td>拙政园</td><td>90元</td><td>公众号「苏州园林旅游」</td><td><span class="badge badge-red">提前7天</span></td></tr>
+        <tr><td>苏州博物馆</td><td><span class="badge badge-free">免费</span></td><td>小程序「苏州博物馆」</td><td><span class="badge badge-red">提前7天</span></td></tr>
+        <tr><td>狮子林</td><td>30元</td><td>公众号「苏州园林旅游」</td><td><span class="badge badge-red">提前7天</span></td></tr>
+        <tr><td>鼋头渚</td><td>90元（含船）</td><td>公众号「无锡太湖鼋头渚风景区」</td><td><span class="badge badge-blue">提前7天</span></td></tr>
+        <tr><td>蠡园</td><td>45元</td><td>美团/携程/现场</td><td><span class="badge badge-green">当天可买</span></td></tr>
+        <tr><td>灵山大佛</td><td>210元</td><td>公众号「灵山胜境」/美团</td><td><span class="badge badge-blue">提前7天</span></td></tr>
+        <tr><td>拈花湾</td><td><span class="badge badge-free">免费</span></td><td>无需预约</td><td><span class="badge badge-green">直接去</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- BOOKING COUNTDOWN (CSS flow) -->
+  <div class="card">
+    <div class="card-title">⏰ 抢票倒计时</div>
+    <div class="flow">
+      <div class="flow-step flow-red"><strong>4/25 周五</strong>🔴 拙政园+苏博+狮子林<br/>同时放票 → 第一时间抢！</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step flow-yellow"><strong>4/26 周六</strong>🟡 鼋头渚<br/>提前1天约即可</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step flow-green"><strong>4/27 周日</strong>🟢 灵山大佛<br/>美团携程随时买</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step flow-blue"><strong>5/2</strong>🎉 出发！</div>
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--gray);margin-top:10px;">
+      ⚠️ 拙政园和苏博五一极其抢手，4月25日放票后第一时间抢！建议设闹钟
+    </div>
+  </div>
+
+  <!-- LUGGAGE FLOW (CSS) -->
+  <div class="card">
+    <div class="card-title">🧳 行李寄存流程</div>
+    <div class="vflow">
+      <div class="vflow-group">
+        <div class="vflow-label" style="background:var(--suzhou-light);color:var(--suzhou);">Day 1 · 5/2 苏州</div>
+        <div class="vflow-steps">
+          <div class="vflow-step">到苏州站</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step highlight">🚕 去酒店寄存行李</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step">轻装逛景点 🏯</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step done">18:00 回酒店入住 ✓</div>
+        </div>
+      </div>
+      <div class="vflow-group">
+        <div class="vflow-label" style="background:var(--wuxi-light);color:var(--wuxi);">Day 2 · 5/3 无锡</div>
+        <div class="vflow-steps">
+          <div class="vflow-step">苏州退房带行李</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step">🚄 到无锡</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step highlight-wx">🚕 去酒店寄存行李</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step">轻装逛景点 🌊</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step done">19:30 回酒店入住 ✓</div>
+        </div>
+      </div>
+      <div class="vflow-group">
+        <div class="vflow-label" style="background:var(--wuxi-light);color:var(--wuxi);">Day 3 · 5/4 返程</div>
+        <div class="vflow-steps">
+          <div class="vflow-step highlight-wx">退房寄存行李</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step">轻装去灵山+拈花湾 🏔️</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step highlight-wx">17:00 回酒店拿行李</div>
+          <span class="vflow-arr">→</span>
+          <div class="vflow-step done">🚄 返程上海 🏠</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--gray);margin-top:14px;">
+      💡 提前跟酒店说"上午到想先寄存行李"，绝大多数酒店免费提供
+    </div>
+  </div>
+
+  <!-- BUDGET (pure SVG donut) -->
+  <div class="card">
+    <div class="card-title">💰 费用预算（2人合计）</div>
+    <div class="budget-row">
+      <div class="budget-chart">
+        <svg width="200" height="200" viewBox="0 0 200 200">
+          <!--门票 930 / 2705 = 34.4% -->
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#3B7DD8" stroke-width="36"
+            stroke-dasharray="173.1 330.3" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+          <!--住宿 600 / 2705 = 22.2% -->
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#E8573A" stroke-width="36"
+            stroke-dasharray="111.6 391.8" stroke-dashoffset="-173.1" transform="rotate(-90 100 100)"/>
+          <!--餐饮 600 / 2705 = 22.2% -->
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#F5A623" stroke-width="36"
+            stroke-dasharray="111.6 391.8" stroke-dashoffset="-284.7" transform="rotate(-90 100 100)"/>
+          <!--打车 375 / 2705 = 13.9% -->
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#2EAE6A" stroke-width="36"
+            stroke-dasharray="69.6 433.8" stroke-dashoffset="-396.3" transform="rotate(-90 100 100)"/>
+          <!--高铁 200 / 2705 = 7.4% -->
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#8B5CF6" stroke-width="36"
+            stroke-dasharray="37.0 466.4" stroke-dashoffset="-465.9" transform="rotate(-90 100 100)"/>
+          <!-- Center text -->
+          <text x="100" y="94" text-anchor="middle" font-size="13" fill="#6B7280">人均</text>
+          <text x="100" y="118" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2937">1200~1500</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="donut-legend-item"><div class="donut-legend-color" style="background:#3B7DD8"></div>门票 930元</div>
+          <div class="donut-legend-item"><div class="donut-legend-color" style="background:#E8573A"></div>住宿 600元</div>
+          <div class="donut-legend-item"><div class="donut-legend-color" style="background:#F5A623"></div>餐饮 600元</div>
+          <div class="donut-legend-item"><div class="donut-legend-color" style="background:#2EAE6A"></div>打车 375元</div>
+          <div class="donut-legend-item"><div class="donut-legend-color" style="background:#8B5CF6"></div>高铁 200元</div>
+        </div>
+      </div>
+      <div class="budget-stats">
+        <div class="budget-stat"><span>🚄 高铁</span><span class="amount">~200元</span></div>
+        <div class="budget-stat"><span>🎫 门票</span><span class="amount">~930元</span></div>
+        <div class="budget-stat"><span>🏨 住宿 2晚</span><span class="amount">500~700元</span></div>
+        <div class="budget-stat"><span>🍜 餐饮 3天</span><span class="amount">500~700元</span></div>
+        <div class="budget-stat"><span>🚕 打车</span><span class="amount">300~450元</span></div>
+        <div class="budget-total">合计 2430~2980元 · 人均 1200~1500元</div>
+        <div style="text-align:center;font-size:12px;color:var(--gray);margin-top:6px;">以上为中等消费估算，实际可根据情况灵活调整</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="card">
+    <div class="card-title">🎒 出行清单 <span style="font-size:12px;font-weight:400;color:var(--gray);">（点击勾选）</span></div>
+    <div class="checklist">
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>🪪 身份证（入园必备）</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>📱 充电宝</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>☀️ 防晒霜 + 太阳帽</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>👟 舒适运动鞋</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>🥤 自带水 + 零食</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>👕 短袖 + 薄外套（18~28℃）</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>🎫 提前预约好门票</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>🏨 提前订好酒店</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>🚄 提前买好高铁票</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><span>📱 下载滴滴/高德打车</span></div>
+    </div>
+  </div>
+
+  <!-- PLAN B -->
+  <div class="card">
+    <div class="card-title">🔄 备选方案（Plan B）</div>
+
+    <div class="planb-section">
+      <div class="planb-label">拙政园没抢到</div>
+      <div class="planb-cards">
+        <div class="planb-card">
+          <div class="tag">⭐ 首选</div>
+          <div class="name">网师园</div>
+          <div class="price">30~40元</div>
+          <div style="font-size:12px;color:var(--gray);">小园极精致<br/>游客少体验好<br/>平江路南端</div>
+        </div>
+        <div class="planb-card">
+          <div class="name">沧浪亭</div>
+          <div class="price">15~20元</div>
+          <div style="font-size:12px;color:var(--gray);">苏州最古老园林<br/>人少清净<br/>现场购票</div>
+        </div>
+        <div class="planb-card">
+          <div class="name">留园</div>
+          <div class="price">55元</div>
+          <div style="font-size:12px;color:var(--gray);">四大名园之一<br/>太湖石冠绝天下<br/>公众号预约</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="planb-section">
+      <div class="planb-label">苏州博物馆没抢到 / 排队太长</div>
+      <div class="planb-cards">
+        <div class="planb-card">
+          <div class="tag">⭐ 首选</div>
+          <div class="name">苏州民俗博物馆</div>
+          <div class="price">免费</div>
+          <div style="font-size:12px;color:var(--gray);">江南民俗文化<br/>人少安静<br/>平江路旁</div>
+        </div>
+        <div class="planb-card">
+          <div class="name">苏州丝绸博物馆</div>
+          <div class="price">免费</div>
+          <div style="font-size:12px;color:var(--gray);">丝绸文化体验<br/>展品精美<br/>近观前街</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="planb-section">
+      <div class="planb-label">狮子林没抢到 / 体力不支</div>
+      <div class="planb-cards">
+        <div class="planb-card">
+          <div class="tag">⭐ 首选</div>
+          <div class="name">耦园</div>
+          <div class="price">25~30元</div>
+          <div style="font-size:12px;color:var(--gray);">小众世界遗产<br/>人少安静<br/>平江路附近</div>
+        </div>
+        <div class="planb-card">
+          <div class="name">平江路深度游</div>
+          <div class="price">免费</div>
+          <div style="font-size:12px;color:var(--gray);">喝茶+逛小店<br/>沿河散步<br/>多待一会儿</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="planb-section">
+      <div class="planb-label">鼋头渚没抢到 / 太湖人太多</div>
+      <div class="planb-cards">
+        <div class="planb-card">
+          <div class="tag">⭐ 首选</div>
+          <div class="name">蠡园升级为主景点</div>
+          <div class="price">45元</div>
+          <div style="font-size:12px;color:var(--gray);">太湖边湖景一样美<br/>多待些时间<br/>同路线无影响</div>
+        </div>
+        <div class="planb-card">
+          <div class="name">无锡三国城</div>
+          <div class="price">90元</div>
+          <div style="font-size:12px;color:var(--gray);">影视基地打卡<br/>古建筑拍照<br/>打车约40分钟</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;font-size:13px;color:var(--gray);margin-top:10px;">
+      💡 所有备选方案都在原行程路线上或同区域内，替换后时间安排基本不变
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="card">
+    <div class="card-title">💡 关键提醒</div>
+    <div style="font-size:13px;display:grid;gap:8px;">
+      <div>🔴 <b>4/25（周五）</b>是关键抢票日！拙政园+苏博+狮子林同时放票，建议设闹钟第一时间抢</div>
+      <div>⏰ 5/2、5/3 是周末+假日双重高峰，各景区建议<b>早上8点前</b>进；5/4 周一虽仍属假日，但比前两天稍松，下午返程人流多，景点反而会逐步减少</div>
+      <div>🎵 灵山大佛进门<b>第一时间</b>看演出时间表！5/4 周一参考：九龙灌浴 10:00/11:30/14:45（仅3场），吉祥颂 10:35/11:30/14:00/16:00（需换票，先到先得）</div>
+      <div>📸 拈花湾灯笼亮起后夜景很美，如果想看可适当延长停留</div>
+      <div>🌂 天气预估 18~28℃，短袖+薄外套，穿舒适运动鞋（走路多）</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    详细版攻略请查看 Markdown 文件 · 最后更新 2026-04-18 v1.2 · 祝旅途愉快 🌸
+  </div>
+
+</div>
+
+<script>
+  function switchDay(n) {
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.day-tab').forEach(t => { t.className = 'day-tab'; });
+    document.getElementById('day' + n).classList.add('active');
+    var tab = document.getElementById('tab' + n);
+    tab.classList.add(n <= 1 ? 'active-suzhou' : 'active-wuxi');
+  }
+  function toggleCheck(el) { el.classList.toggle('checked'); }
+</script>
+
+</body>
+</html>
